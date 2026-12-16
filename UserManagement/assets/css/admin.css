@@ -1,0 +1,165 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #172554;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    margin-bottom: 40px;
+}
+
+.sidebar-logo h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+.sidebar-logo p {
+    color: #bfdbfe;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-menu a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.logout-button {
+    width: 100%;
+    margin-top: 35px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-button:hover {
+    background: #b91c1c;
+}
+
+.admin-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.admin-header {
+    margin-bottom: 30px;
+}
+
+.admin-header h1 {
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.admin-header p {
+    color: #64748b;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    width: 280px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px rgba(15, 23, 42, 0.04);
+    margin-bottom: 30px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    margin: 0 0 10px;
+}
+
+.dashboard-card h2 {
+    color: #1d4ed8;
+    font-size: 35px;
+    margin: 0;
+}
+
+.dashboard-icon {
+    font-size: 35px;
+}
+
+.admin-table-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(15, 23, 42, 0.04);
+}
+
+.table-heading {
+    margin-bottom: 20px;
+}
+
+.table-heading h2 {
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.table-heading p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.admin-table-card .applicant-table {
+    min-width: 900px;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .admin-content {
+        padding: 20px;
+    }
+
+    .dashboard-card {
+        width: 100%;
+    }
+}
