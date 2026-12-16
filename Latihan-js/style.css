@@ -3,8 +3,7 @@ body {
     background-color: #f0f2f5;
     padding: 30px;
 }
-
-/* Tombol Navigasi Tab */
+ 
 .nav-tabs {
     max-width: 550px;
     margin: 0 auto 20px auto;
