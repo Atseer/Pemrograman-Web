@@ -2,7 +2,6 @@
 
 require_once 'config/database.php';
 
-// Mengambil jumlah seluruh pendaftar
 $count_query = mysqli_query(
     $conn,
     "SELECT COUNT(*) AS total FROM calon_siswa"
@@ -11,8 +10,7 @@ $count_query = mysqli_query(
 $count_data = mysqli_fetch_assoc($count_query);
 $total = $count_data['total'];
 
-// Mengambil nama dan tanggal pendaftaran saja
-$query = "SELECT nama, tanggal_daftar
+$query = "SELECT nama, tanggal_daftar, status_pendaftaran
           FROM calon_siswa
           ORDER BY tanggal_daftar DESC";
 
@@ -29,6 +27,17 @@ $result = mysqli_query($conn, $query);
     <title>Data Pendaftar | SMK Coding</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .badge-menunggu { background: #fef3c7; color: #92400e; }
+        .badge-diterima { background: #dcfce7; color: #166534; }
+        .badge-ditolak { background: #fee2e2; color: #991b1b; }
+    </style>
 </head>
 
 <body>
@@ -92,6 +101,7 @@ $result = mysqli_query($conn, $query);
                             <th>No.</th>
                             <th>Nama Calon Siswa</th>
                             <th>Tanggal Pendaftaran</th>
+                            <th>Status Seleksi</th>
                         </tr>
                     </thead>
 
@@ -102,6 +112,12 @@ $result = mysqli_query($conn, $query);
                             <?php $no = 1; ?>
 
                             <?php while ($row = mysqli_fetch_assoc($result)) { ?>
+                                <?php
+                                $status = $row['status_pendaftaran'] ?? 'Menunggu';
+                                $badge_class = 'badge-menunggu';
+                                if ($status === 'Diterima') $badge_class = 'badge-diterima';
+                                if ($status === 'Ditolak') $badge_class = 'badge-ditolak';
+                                ?>
 
                                 <tr>
                                     <td><?php echo $no++; ?></td>
@@ -118,6 +134,12 @@ $result = mysqli_query($conn, $query);
                                         );
                                         ?>
                                     </td>
+
+                                    <td>
+                                        <span class="badge <?php echo $badge_class; ?>">
+                                            <?php echo htmlspecialchars($status); ?>
+                                        </span>
+                                    </td>
                                 </tr>
 
                             <?php } ?>
@@ -125,7 +147,7 @@ $result = mysqli_query($conn, $query);
                         <?php } else { ?>
 
                             <tr>
-                                <td colspan="3" style="text-align:center;">
+                                <td colspan="4" style="text-align:center;">
                                     Belum ada calon siswa yang mendaftar.
                                 </td>
                             </tr>
